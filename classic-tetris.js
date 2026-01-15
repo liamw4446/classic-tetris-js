@@ -237,14 +237,14 @@ class ClassicTetris {
         tColor = [ '#b802fd', '#f591fe' ],
         iColor = [ '#00e6fe', '#86fefe' ],
         
-        gameOverColor = [ '#fff', '#ddd' ],
+        gameOverColor = [ '#fff', '#cecdcd' ],
         ghostColor = [ '#000', '#fff' ],
         
         canvasFont = '17px georgia',
         canvasFontColor = '#fff',
         
-        backgroundColor = '#222',
-        tetrisBackgroundColor = '#fff',
+        backgroundColor = '#ffffff',
+        tetrisBackgroundColor = '#000000',
         borderColor = '#fff',
         gridColor = '#ddd',
         
