@@ -237,14 +237,14 @@ class ClassicTetris {
         tColor = [ '#b802fd', '#f591fe' ],
         iColor = [ '#00e6fe', '#86fefe' ],
         
-        gameOverColor = [ '#fff', '#cecdcd' ],
+        gameOverColor = [ '#fff', '#ddd' ],
         ghostColor = [ '#000', '#fff' ],
         
         canvasFont = '17px georgia',
         canvasFontColor = '#fff',
         
-        backgroundColor = '#ffffff',
-        tetrisBackgroundColor = '#000000',
+        backgroundColor = '#222',
+        tetrisBackgroundColor = '#fff',
         borderColor = '#fff',
         gridColor = '#ddd',
         
@@ -1337,28 +1337,14 @@ class ClassicTetris {
   }
   
   _triggerGameOver() {
-    // stop theme song
-    if (this.gameTheme) {
-      this.gameTheme.pause();
-    }
-    
-    // play game over sound
-    if (this.gameOverSound) {
-      this.gameOverSound.currentTime = 0;
-      this.gameOverSound.play();
-    }
-    
-    this.gameOverLine = 1;
-    this.gameState = ClassicTetris.STATE_GAME_OVER;
-    
-    // fire game-over animation start event
-    this._dispatch(ClassicTetris.GAME_OVER_START, {
-      type: ClassicTetris.GAME_OVER_START,
-      level: this.level,
-      score: this.score,
-      lines: this.lines
-    });
-  }
+  this.gameState = ClassicTetris.STATE_GAME_OVER;
+  this.gameLoop = false;
+  this.playing = false;
+  this._removeEventListeners();
+  this._enableUI();
+  this._dispatch(ClassicTetris.GAME_OVER, { score: this.score, level: this.level });
+}
+
   
   _processGameOver() {
     if ((this.frameCounter % 8) === 0) {  //4) === 0) {
@@ -1572,6 +1558,35 @@ class ClassicTetris {
     this._drawPiece();
     this._drawHUD();
     this._drawNext();
+    // GAME OVER OVERLAY
+    if (this.gameState === ClassicTetris.STATE_GAME_OVER) {
+    this.context.fillStyle = 'rgba(0, 0, 0, 0.75)';
+    this.context.fillRect(
+        this.boardX,
+        this.boardY,
+        this.boardWidth * this.squareSide,
+        this.boardHeight * this.squareSide
+    );
+
+    this.context.fillStyle = '#fff';
+    this.context.font = 'bold 40px Courier New';
+    this.context.textAlign = 'center';
+    this.context.fillText(
+        'GAME OVER',
+        this.boardX + (this.boardWidth * this.squareSide) / 2,
+        this.boardY + (this.boardHeight * this.squareSide) / 2 - 10
+    );
+
+    this.context.font = 'bold 18px Courier New';
+    this.context.fillText(
+        'Press Restart',
+        this.boardX + (this.boardWidth * this.squareSide) / 2,
+        this.boardY + (this.boardHeight * this.squareSide) / 2 + 30
+    );
+
+    this.context.textAlign = 'left';
+    }
+
   }
   
   _drawBackground() {
@@ -1799,14 +1814,3 @@ class ClassicTetris {
   }
   
 }
-
-
-
-
-
-
-
-
-
-
-
